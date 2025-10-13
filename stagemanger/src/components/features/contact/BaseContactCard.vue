@@ -28,29 +28,21 @@
 <script setup lang="ts">
 import Contact from "./contact-type.ts";
 import { useContactsStore } from "./contacts-store.ts";
-import { useRouter } from "vue-router";
-import { CONTACT_DETAILS_ROUTE_TITLE } from "./contacts-route.ts";
 
 const props = defineProps<{
   contact: Contact;
 }>();
 
 const contactsStore = useContactsStore();
-const router = useRouter();
 
 function isAvatarSet(): boolean {
   return props.contact.avatarUrl !== "mdi-account-circle";
 }
 
-function goToContact(): void {
-  contactsStore.contact = props.contact;
-  router.push({
-    name: CONTACT_DETAILS_ROUTE_TITLE,
-    params: {
-      contactId: props.contact.id,
-    },
-  });
+function goToContact():void {
+  contactsStore.goToContact(props.contact);
 }
+
 </script>
 
 <style scoped></style>
