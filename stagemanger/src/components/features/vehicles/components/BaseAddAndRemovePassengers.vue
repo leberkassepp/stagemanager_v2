@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="dialog" max-width="500px">
+  <v-dialog v-model="dialog" max-width="500px" persistent>
     <v-card>
       <v-card-title> {{ t("vehicle.texts.editPassengers") }}</v-card-title>
       <v-card-text>
@@ -11,6 +11,7 @@
           :item-title="(item) => item.getFullname()"
           :item-value="(item) => item"
           :items="contactStore.contacts"
+          closable-chips
         >
           <template v-slot:chip="{ props, item }">
             <v-chip v-bind="props">
@@ -33,8 +34,9 @@
           <template v-slot:item="{ props, item }">
             <v-list-item
               v-bind="props"
-              :subtitle="item.raw.group"
               :title="item.raw.getFullname()"
+              :disabled="disabledMap[item.raw.id]"
+              :subtitle="eventStore.getContactVehicleStatus(item.raw.id)"
             >
               <template #prepend>
                 <div class="pr-2">
@@ -94,6 +96,14 @@ function cancelDialog(): void {
   passengers.value = [...store.vehicle.passengers];
   dialog.value = false;
 }
+
+const disabledMap = computed(() => {
+  const map: Record<string, boolean> = {}
+  for (const contact of contactStore.contacts) {
+    map[contact.id] = eventStore.isContactAssigned(contact.id)
+  }
+  return map
+})
 
 const isModified = computed(() => {
   return (

@@ -27,32 +27,44 @@ export const useContactsStore = defineStore("ContactsStore", () => {
       .withAvatarUrl("/src/assets/avatars/Max_Kronseder.png"),
     Contact.createEmptyContact()
       .withId("2")
-      .withFirstname("Günther")
-      .withLastname("Mustermann")
+      .withFirstname("Patrick")
+      .withLastname("Oroudji")
       .withCompany("GmbH")
       .withTelephone("015123123123")
-      .withEmail("max.kronseder@gmx.com"),
+      .withEmail("max.kronseder@gmx.com")
+        .withAvatarUrl("/src/assets/avatars/Patrick_Oroudji.png"),
     Contact.createEmptyContact()
       .withId("3")
-      .withFirstname("Horst")
-      .withLastname("Lichter")
+      .withFirstname("Sebastian")
+      .withLastname("Kronseder")
       .withCompany("GmbH")
       .withTelephone("015123123123")
-      .withEmail("max.kronseder@gmx.com"),
+      .withEmail("max.kronseder@gmx.com")
+        .withAvatarUrl("/src/assets/avatars/Sebastian_Kronseder.png"),
     Contact.createEmptyContact()
       .withId("4")
-      .withFirstname("Jan")
-      .withLastname("Mustermann")
+      .withFirstname("Tobias")
+      .withLastname("Löchle")
       .withCompany("GmbH")
       .withTelephone("015123123123")
-      .withEmail("max.kronseder@gmx.com"),
+      .withEmail("max.kronseder@gmx.com")
+        .withAvatarUrl("/src/assets/avatars/Tobias_Loechle.png"),
     Contact.createEmptyContact()
       .withId("5")
-      .withFirstname("Tan")
-      .withLastname("Tustermann")
+      .withFirstname("Florian")
+      .withLastname("Groeninger")
       .withCompany("GmbH")
       .withTelephone("015123123123")
-      .withEmail("max.kronseder@gmx.com"),
+      .withEmail("max.kronseder@gmx.com")
+        .withAvatarUrl("/src/assets/avatars/Florian_Groeninger.png"),
+    Contact.createEmptyContact()
+        .withId("6")
+        .withFirstname("Felix")
+        .withLastname("Ranft")
+        .withCompany("GmbH")
+        .withTelephone("015123123123")
+        .withEmail("max.kronseder@gmx.com")
+        .withAvatarUrl("/src/assets/avatars/Felix_Ranft.png"),
   ]);
   const contact = ref<Contact>(Contact.createEmptyContact());
 
