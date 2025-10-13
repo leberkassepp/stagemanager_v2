@@ -16,8 +16,8 @@
         <div class="mx-auto text-center">
           <h3>{{ contact.getFullname() }}</h3>
           <v-divider class="my-3"></v-divider>
-          <v-btn variant="text" rounded @click="$emit('remove')">
-            {{ t("common.texts.remove") }}
+          <v-btn variant="text" rounded @click="goToContact">
+            {{ t("common.texts.details") }}
           </v-btn>
         </div>
       </v-card-text>
@@ -28,12 +28,20 @@
 <script setup lang="ts">
 import type Contact from "./contact-type.ts";
 import { useI18n } from "vue-i18n";
+import {useContactsStore} from "./contacts-store.ts";
 
 const { t } = useI18n();
 
-defineProps<{
+const contactsStore = useContactsStore();
+
+const props = defineProps<{
   contact: Contact;
 }>();
+
+function goToContact(): void {
+  contactsStore.goToContact(props.contact)
+}
+
 </script>
 
 <style scoped></style>

@@ -22,6 +22,7 @@ export const commonTranslations = {
       search: "Suche",
       notes: "Notizen",
       remove: "Entfernen",
+      details: "Details"
     },
   },
   enUS: {
@@ -46,6 +47,7 @@ export const commonTranslations = {
       search: "Search",
       notes: "Notes",
       remove: "Remove",
+      details: "Details"
     },
   },
 };

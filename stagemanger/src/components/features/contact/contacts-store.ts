@@ -1,8 +1,13 @@
 import { defineStore } from "pinia";
 import Contact from "./contact-type.ts";
 import { ref } from "vue";
+import {CONTACT_DETAILS_ROUTE_TITLE} from "./contacts-route.ts";
+import {useRouter} from "vue-router";
 
 export const useContactsStore = defineStore("ContactsStore", () => {
+
+  const router = useRouter();
+
   const contacts = ref<Contact[]>([
     Contact.createEmptyContact()
       .withId("1")
@@ -55,5 +60,15 @@ export const useContactsStore = defineStore("ContactsStore", () => {
     return contacts.value.find((c: Contact) => c.id === id);
   }
 
-  return { contacts, contact, getContactById };
+  function goToContact(con: Contact): void {
+    contact.value = con;
+    router.push({
+      name: CONTACT_DETAILS_ROUTE_TITLE,
+      params: {
+        contactId: contact.value.id,
+      },
+    });
+  }
+
+  return { contacts, contact, getContactById, goToContact };
 });
