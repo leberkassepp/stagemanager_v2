@@ -1,1 +1,13 @@
 Datum in filter nicht resetten
+
+In Event Card:
+Entfernung
+Ort
+
+Automatisierte Email an Veranstalter mit Daten:
+- Techniker
+- Fahrzeuge mit Kennzeichen
+- Ankunftszeiten
+
+
+Fahrzeug verknüpft mit Person

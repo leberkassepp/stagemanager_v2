@@ -45,6 +45,7 @@ export default class Event {
   public eventFiles: EventFile[] = [];
   public status: Status;
   public vehicles: Vehicle[];
+  public guests: Contact [];
 
   withId(value: string): Event {
     this.id = value;
@@ -108,6 +109,11 @@ export default class Event {
 
   withVehicles(value: Vehicle[]): Event {
     this.vehicles = value;
+    return this;
+  }
+
+  withGuests(value: Contact[]) {
+    this.guests = value;
     return this;
   }
 

@@ -4,7 +4,7 @@ import { defineStore } from "pinia";
 
 export const useAuthStore = defineStore("auth", () => {
   const user = ref<User>(
-    User.createEmptyUser().withId("1").withRoles(["user"]),
+    User.createEmptyUser().withId("1").withRoles(["admin"]),
   );
 
   const isLoggedIn = computed(() => !!user.value);

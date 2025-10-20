@@ -54,6 +54,7 @@ export const useTheEventsStore = defineStore("TheEventStore", () => {
     const vehicle = event.value?.vehicles.find(vehicle =>
         vehicle.passengers.some(p => p.id === contactId)
     )
+    console.log("funct")
 
     return vehicle
         ? `${t('vehicle.texts.sitsIn')} ${vehicle.name}`

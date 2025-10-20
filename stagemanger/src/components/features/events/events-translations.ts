@@ -9,6 +9,9 @@ export const eventTranslations = {
       location: "Location | Locations",
       vehicle: "Fahrzeug | Fahrzeuge",
     },
+    texts: {
+      addAttendees: "Teilehmer hinzufügen"
+    }
   },
   enUS: {
     words: {
@@ -19,5 +22,8 @@ export const eventTranslations = {
       location: "Location | Locations",
       vehicle: "Vehicle | Vehicles",
     },
+    texts: {
+      addAttendees: "Teilehmer hinzufügen"
+    }
   },
 };
