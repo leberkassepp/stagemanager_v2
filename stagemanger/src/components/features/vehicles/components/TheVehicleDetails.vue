@@ -58,9 +58,9 @@
 </template>
 
 <script setup lang="ts">
-import { useCarpoolStore } from "./carpool-store.ts";
+import { useCarpoolStore } from "../../events/features/carpool/carpool-store.ts";
 import { useI18n } from "vue-i18n";
-import ThePassengers from "../../../vehicles/components/ThePassengers.vue";
+import ThePassengers from "./ThePassengers.vue";
 
 const { t } = useI18n();
 const store = useCarpoolStore();

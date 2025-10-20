@@ -1,5 +1,5 @@
 import type { CustomRoute } from "../../../core/plugins/router/router.ts";
-import TheVehicleDetails from "../events/features/carpool/TheVehicleDetails.vue";
+import TheVehicleDetails from "./components/TheVehicleDetails.vue";
 
 export const VEHICLE_DETAILS_ROUTE = "/vehicles/:vehicleId";
 export const VEHICLE_DETAILS_ROUTE_TITLE = "Vehicle Details";

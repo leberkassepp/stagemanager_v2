@@ -15,6 +15,10 @@ export const vehicleTranslations = {
       editPassengers: "Mitfahrer bearbeiten",
       alreadyInVehicle:
         "Sie haben bereits einen Platz in einem anderen Fahrzeug",
+      sitsIn: "Sitzt in",
+      inNoVehicle: "In keinem Fahrzeug",
+      isFull: "Fahrzeug ist voll",
+      choosePassengers: "Mitfahrer auswählen"
     },
   },
   enUS: {
@@ -31,6 +35,10 @@ export const vehicleTranslations = {
     texts: {
       editPassengers: "Edit Passengers",
       alreadyInVehicle: "You are already a passenger in another vehicle",
+      sitsIn: "Sits in",
+      inNoVehicle: "In no vehicle",
+      isFull: "Vehicle is full",
+      choosePassengers: "Choose passengers"
     },
   },
 };

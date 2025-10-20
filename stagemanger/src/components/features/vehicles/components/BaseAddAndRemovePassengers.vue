@@ -1,7 +1,16 @@
 <template>
-  <v-dialog v-model="dialog" max-width="500px">
+  <v-dialog class="mb-16" v-model="dialog" max-width="500px" persistent>
     <v-card>
       <v-card-title> {{ t("vehicle.texts.editPassengers") }}</v-card-title>
+
+      <v-banner
+          v-if="passengers.length === vehicleStore.vehicle.seats"
+          bg-color="error"
+          icon="mdi-alert-circle"
+          class="py-1"
+      >
+        <v-banner-text>{{t("vehicle.texts.isFull")}}</v-banner-text>
+      </v-banner>
       <v-card-text>
         <v-autocomplete
           variant="solo-filled"
@@ -10,7 +19,8 @@
           multiple
           :item-title="(item) => item.getFullname()"
           :item-value="(item) => item"
-          :items="contactStore.contacts"
+          :items="eventStore.event.attendees"
+          closable-chips
         >
           <template v-slot:chip="{ props, item }">
             <v-chip v-bind="props">
@@ -31,10 +41,15 @@
           </template>
 
           <template v-slot:item="{ props, item }">
+            <v-list>
             <v-list-item
               v-bind="props"
-              :subtitle="item.raw.group"
               :title="item.raw.getFullname()"
+              :disabled="(!passengers.some((el) => el.id === item.raw.id) && passengers.length === vehicleStore.vehicle.seats) || disabledMap[item.raw.id]"
+              :subtitle="eventStore.getContactVehicleStatus(item.raw.id)"
+              :active="passengers.some((el) => el.id === item.raw.id)"
+              active-class="text-green"
+              @click="eventStore.getContactVehicleStatus(item.raw.id)"
             >
               <template #prepend>
                 <div class="pr-2">
@@ -48,6 +63,7 @@
                 </div>
               </template>
             </v-list-item>
+            </v-list>
           </template>
         </v-autocomplete>
       </v-card-text>
@@ -80,6 +96,7 @@ const { t } = useI18n();
 const store = useCarpoolStore();
 const contactStore = useContactsStore();
 const eventStore = useTheEventsStore();
+const vehicleStore = useCarpoolStore();
 
 const dialog = defineModel("dialog", { type: Boolean });
 
@@ -94,6 +111,14 @@ function cancelDialog(): void {
   passengers.value = [...store.vehicle.passengers];
   dialog.value = false;
 }
+
+const disabledMap = computed(() => {
+  const map: Record<string, boolean> = {}
+  for (const contact of contactStore.contacts) {
+    map[contact.id] = eventStore.isContactAssigned(contact.id)
+  }
+  return map
+})
 
 const isModified = computed(() => {
   return (

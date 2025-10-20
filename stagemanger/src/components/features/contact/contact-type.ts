@@ -15,6 +15,7 @@ export default class Contact {
   public email: string;
   public company: string;
   public avatarUrl: string = "mdi-account-circle";
+  public internal: boolean;
 
   withId(value: string): Contact {
     this.id = value;
@@ -93,6 +94,11 @@ export default class Contact {
 
   withAvatarUrl(value: string): Contact {
     this.avatarUrl = value;
+    return this;
+  }
+
+  withInternal(value: string): boolean {
+    this.internal = value;
     return this;
   }
 

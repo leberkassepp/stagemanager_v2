@@ -10,14 +10,13 @@ export const useCarpoolStore = defineStore("CarpoolStore", () => {
       .withId("1")
       .withName("Sprinter")
       .withOwner("Descho")
-      .withSeats(8)
-      .withLicensePlate("ED-SW1234")
-      .withPassengers([...useContactsStore().contacts]),
+      .withSeats(3)
+      .withLicensePlate("ED-SW1234"),
     Vehicle.createEmptyVehicle()
       .withId("2")
       .withName("Tesla")
       .withOwner("Descho")
-      .withSeats(4)
+      .withSeats(5)
       .withLicensePlate("FFB-S419E"),
   ]);
 
